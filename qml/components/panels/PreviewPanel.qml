@@ -352,6 +352,58 @@ StyledRect {
                         title: qsTr("Wallpaper")
                     }
 
+                    // Bu resimden uretilecek sema (5 renk; Cindy-Dots cindy-colors, arka planda)
+                    RowLayout {
+                        id: swatchRow
+
+                        property string colours: ""
+                        property int tries: 0
+
+                        function refresh(): void {
+                            swatchRow.colours = Colours.mochiSwatch(meta.path);
+                            swatchRow.tries++;
+                        }
+
+                        Layout.fillWidth: true
+                        visible: swatchRow.colours.length > 0
+                        spacing: Tokens.spacing.small
+
+                        Connections {
+                            target: meta
+                            function onPathChanged(): void {
+                                swatchRow.colours = "";
+                                swatchRow.tries = 0;
+                                if (wallCard.visible)
+                                    swatchRow.refresh();
+                            }
+                        }
+
+                        Component.onCompleted: if (wallCard.visible) swatchRow.refresh()
+
+                        // Onbellekte yoksa uretilene kadar (en fazla ~6 sn) yeniden sor
+                        Timer {
+                            interval: 300
+                            repeat: true
+                            running: wallCard.visible && swatchRow.colours.length === 0 && swatchRow.tries < 20
+                            onTriggered: swatchRow.refresh()
+                        }
+
+                        Repeater {
+                            model: swatchRow.colours.length > 0 ? swatchRow.colours.split(",") : []
+
+                            Rectangle {
+                                required property string modelData
+
+                                Layout.fillWidth: true
+                                implicitHeight: 26
+                                radius: 8
+                                color: modelData
+                                border.width: 2
+                                border.color: Colours.palette.m3onSurface
+                            }
+                        }
+                    }
+
                     StyledText {
                         Layout.fillWidth: true
                         text: wallCard.rev >= 0 && Colours.mochiState("wallpaper") === meta.path ? qsTr("Current wallpaper") : qsTr("Use this image as the Cindy-Dots wallpaper")

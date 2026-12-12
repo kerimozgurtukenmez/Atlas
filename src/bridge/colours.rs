@@ -196,6 +196,12 @@ pub mod qobject {
         #[qinvokable]
         #[cxx_name = "mochiSetWallpaper"]
         fn mochi_set_wallpaper(self: &Colours, path: &QString) -> bool;
+        /// MochiFile: resimden uretilecek semanin 5 rengi ("#rrggbb,..." ana, ikincil, ucuncul,
+        /// murekkep, tus). Onbellekte yoksa arka planda `cindy-colors` calisir ve "" doner;
+        /// QML kisa araliklarla yeniden sorar. cindy-colors yoksa hep "".
+        #[qinvokable]
+        #[cxx_name = "mochiSwatch"]
+        fn mochi_swatch(self: &Colours, path: &QString) -> QString;
     }
 
     impl cxx_qt::Threading for Colours {}
@@ -208,6 +214,7 @@ use crate::core::watcher::Watcher;
 use cxx_qt::{CxxQtType, Threading};
 use cxx_qt_lib::{QColor, QString};
 use qobject::{Colours, M3Palette};
+use md5::Digest;
 use serde_json::Value;
 use std::pin::Pin;
 
@@ -709,6 +716,51 @@ impl Colours {
                 .status()
                 .is_ok_and(|s| s.success())
         })
+    }
+
+    fn mochi_swatch(&self, path: &QString) -> QString {
+        let path = path.to_string();
+        if !path.starts_with('/') {
+            return QString::default();
+        }
+        let dir = format!("{}/cindy-dots/mochi-swatch", paths::cache_home());
+        let key = format!("{:x}", md5::Md5::digest(path.as_bytes()));
+        let file = format!("{dir}/{key}");
+        if let Ok(text) = std::fs::read_to_string(&file) {
+            return qs(text.trim());
+        }
+        // Ayni resim icin tek is (QML her 300 ms'de sorar)
+        static RUNNING: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+        {
+            let mut running = RUNNING.lock().unwrap_or_else(|e| e.into_inner());
+            if running.contains(&key) {
+                return QString::default();
+            }
+            running.push(key.clone());
+        }
+        std::thread::spawn(move || {
+            let roles = format!("{}/quickshell/assets/schemes/roles.json", paths::config_home());
+            let colours = std::process::Command::new("cindy-colors")
+                .args([path.as_str(), "--out", "-", "--roles", roles.as_str()])
+                .stderr(std::process::Stdio::null())
+                .output()
+                .ok()
+                .filter(|o| o.status.success())
+                .and_then(|o| serde_json::from_slice::<Value>(&o.stdout).ok())
+                .map(|json| {
+                    ["primary", "secondary", "tertiary", "ink", "key"]
+                        .iter()
+                        .filter_map(|role| json["colors"][*role].as_str().map(str::to_string))
+                        .collect::<Vec<_>>()
+                        .join(",")
+                })
+                .unwrap_or_default();
+            // Basarisizsa da yaz (bos): her secimde yeniden denenmesin
+            let _ = std::fs::create_dir_all(&dir);
+            let _ = std::fs::write(&file, colours);
+            RUNNING.lock().unwrap_or_else(|e| e.into_inner()).retain(|k| k != &key);
+        });
+        QString::default()
     }
 
     fn kiite_available(&self) -> bool {
