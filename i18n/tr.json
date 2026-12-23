@@ -1,6 +1,12 @@
 {
   "_": "MochiFile Turkce arayuz metinleri. Anahtar: QML'deki qsTr(\"...\") Ingilizce metni, deger: ceviri. Eksik anahtar Ingilizce kalir. %1, %2 yer tutuculari korunmali. Bazi anahtarlar QML'de sabit metin degil, Rust'tan gelen standart yer adlari (Downloads, Documents...). Kisayol adlari ve aciklamalari da Rust'tan gelir (src/bridge/shortcutmanager.rs).",
   "strings": {
+    "About": "Hakkında",
+    "The original file manager, by AstraSuite: %1 and contributors": "Asıl dosya yöneticisi, AstraSuite'ten: %1 ve katkıda bulunanlar",
+    "This fork: the mochi style, for the Cindy-Dots desktop": "Bu fork: Cindy-Dots masaüstü için mochi stili",
+    "Atlas's design tokens, components and animations come from here": "Atlas'ın tasarım değerleri, parçaları ve animasyonları buradan geliyor",
+    "Free software: license and third-party notices": "Özgür yazılım: lisans ve üçüncü taraf bildirimleri",
+    "MochiFile is Atlas in different clothes. The file manager itself is the work of the Atlas developers. Thank you!": "MochiFile, Atlas'ın başka giysili hâli. Dosya yöneticisinin kendisi Atlas geliştiricilerinin emeği. Teşekkürler!",
     " (unmounted)": " (bağlı değil)",
     "\"%1\" is executable. Run it as a program, or open it to look at its contents?": "\"%1\" çalıştırılabilir bir dosya. Program olarak çalıştırılsın mı, yoksa içeriğine bakmak için açılsın mı?",
     "\"%1\" will be deleted permanently. This cannot be undone.": "\"%1\" kalıcı olarak silinecek. Bu geri alınamaz.",

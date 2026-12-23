@@ -21,8 +21,9 @@ pub fn options() -> &'static Options {
     OPTIONS.get_or_init(Options::default)
 }
 
-const HELP: &str = "Usage: atlas [options] [path]
-Atlas: Modern Material 3 File Manager
+const HELP: &str = "Usage: mochifile [options] [path]
+MochiFile: a fork of Atlas, the Material 3 file manager by AstraSuite
+(https://github.com/AstraSuite/Atlas, GPL-3.0)
 
 Options:
   -h, --help             Displays help on commandline options.
@@ -64,7 +65,7 @@ pub fn parse() {
                 std::process::exit(0);
             }
             "-v" | "--version" => {
-                println!("atlas {}", env!("ATLAS_VERSION"));
+                println!("mochifile {} (fork of Atlas by AstraSuite)", env!("ATLAS_VERSION"));
                 std::process::exit(0);
             }
             "--hidden" => options.show_hidden = true,

@@ -97,7 +97,8 @@ MouseArea {
         { tab: 1, label: qsTr("View & Sorting"), icon: "grid_view" },
         { tab: 2, label: qsTr("Context Menu"), icon: "menu" },
         { tab: 3, label: qsTr("Scripts & Tools"), icon: "terminal" },
-        { tab: 4, label: qsTr("Shortcuts"), icon: "keyboard" }
+        { tab: 4, label: qsTr("Shortcuts"), icon: "keyboard" },
+        { tab: 5, label: qsTr("About"), icon: "info" }
     ]
 
     readonly property list<MenuItem> styleItems: [
@@ -347,7 +348,7 @@ MouseArea {
 
                         Row {
                             id: pagesRow
-                            width: contentArea.width * 5
+                            width: contentArea.width * 6
                             height: contentArea.height
                             x: -root.currentCategory * contentArea.width
 
@@ -1322,6 +1323,12 @@ MouseArea {
                             // --- TAB 4: Shortcuts ---
                             ShortcutsTab {
                                 id: shortcutsTab
+                                width: contentArea.width
+                                height: contentArea.height
+                            }
+
+                            // --- TAB 5: MochiFile: hakkinda (asil gelistiriciler) ---
+                            AboutTab {
                                 width: contentArea.width
                                 height: contentArea.height
                             }

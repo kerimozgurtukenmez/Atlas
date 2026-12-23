@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=MochiFile
 GenericName=File Manager
-Comment=Cute, fast file manager (Atlas fork)
+Comment=Cute, fast file manager (a fork of Atlas by AstraSuite)
 Exec=mochifile %U
 Icon=mochifile
 Terminal=false

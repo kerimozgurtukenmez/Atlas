@@ -1,4 +1,6 @@
-> **MochiFile** is a fork of [Atlas](https://github.com/AstraSuite/Atlas) by AstraSuite,
+> **MochiFile** is a fork of [Atlas](https://github.com/AstraSuite/Atlas) by AstraSuite
+> (dim-ghub, eximora-private, Better-Than-You and
+> [contributors](https://github.com/AstraSuite/Atlas/graphs/contributors)),
 > restyled for the Cindy-Dots desktop ("mochi ♡" style). All the file-manager work is
 > Atlas's; thank you to its authors. Licensed GPL-3.0-only, like Atlas.
 
